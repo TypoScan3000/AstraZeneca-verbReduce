@@ -16,9 +16,9 @@ def _replace_verbs(
     """Given masked sentence, replace the source verb with substitute verb.
 
     Args:
-        masked_sent (str): Masekd sentence
+        masked_sent (str): Masked sentence
         verb (str): Lemmatized verb to replace
-        verb_mapping (Dict[str:,str]): Dict mapping source verb to substitute verb
+        verb_mapping (Dict[str, str]): Dict mapping source verb to substitute verb
         mask_token (str): Mask token of the pretrained transformer model
 
     Returns:
@@ -69,7 +69,7 @@ def prepare_substitute_sentences(
     logger.info("Preparing substituted sentences")
 
     # If substitute_sent column already exists, then remove them
-    # We encouter this case mostly during validation_epoch_end of training
+    # We encounter this case mostly during validation_epoch_end of training
     if "substitute_sent" in df:
         df = df.drop(["substitute_sent", "substitute_verb", "original_verb"], axis=1)
     (df["substitute_verb"], df["substitute_sent"], df["original_verb"],) = zip(

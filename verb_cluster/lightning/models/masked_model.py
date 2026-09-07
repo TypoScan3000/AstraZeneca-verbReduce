@@ -11,7 +11,7 @@ def _mean_pooling(
     """Mean pooling of sentences
 
     Args:
-        model_output (torch.Tensor): Model ouput from transformers
+        model_output (torch.Tensor): Model output from transformers
         attention_mask (torch.Tensor): Attention mask of sentence
 
     Returns:
@@ -29,7 +29,7 @@ def _mean_pooling(
 
 
 class MaskedModel(nn.Module):
-    """Self supervised masked language modeling augumented with mean pooling
+    """Self supervised masked language modeling augmented with mean pooling
     sentence cosine loss
     """
 
@@ -119,7 +119,7 @@ class MaskedModel(nn.Module):
             mask_index (Optional[torch.Tensor]): Masked Tensor with 1 where the [MASK]
                 token is found
             first_verb_token (torch.Tensor): First token of the verb (our approach at
-                the moment only deal for verbs with one token)
+                the moment only deals for verbs with one token)
 
         Returns:
             Tuple[torch.Tensor, torch.Tensor, torch.Tensor]: returns the loss, token
@@ -159,7 +159,7 @@ class MaskedModel(nn.Module):
         token_prediction_loss = self.cross_loss(verb_prediction, first_verb_token)
 
         # TODO: Currently both losses are equally weighted,
-        # Need to try with different weights. Can be explore in future
+        # Need to try with different weights. Can be explored in future
         loss = sentence_cosine_loss + token_prediction_loss
 
         return (

@@ -16,7 +16,7 @@ def _find_sub_list(sl: List, lst: List) -> List[Tuple[int, int]]:
 
     Args:
         sl (list): sublist to search
-        lst: (list): list to search sublist for
+        lst (list): list to search sublist for
 
     Returns:
         List[Tuple[int, int]]: returns list of tuples with
@@ -77,7 +77,7 @@ def _process_tokenize(
         mask_tensor = torch.zeros_like(encoded_sentence_ids["input_ids"][0])
         mask_tensor[mask_results[0]] = 1
 
-        # TODO: Currenlty ignores verbs with multiple token verbs
+        # TODO: Currently ignores verbs with multiple token verbs
         if len(verb_ids) > 1:
             return None, None, None, None
 

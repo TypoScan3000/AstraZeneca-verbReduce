@@ -57,7 +57,7 @@ class MaskedDataModule(pl.LightningDataModule):
 
         Args:
             df (pd.DataFrame): Dataframe with tokenized data
-            test_split (float): Test split ration
+            test_split (float): Test split ratio
             seed (int): Random sampling seed
             batch_size (int): Batch size of datasets
             num_workers (int): Num of workers for the datasets

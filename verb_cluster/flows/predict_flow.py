@@ -22,7 +22,7 @@ def predict_fn():
     logger.info(f"Dynaconf environment variable: {os.getenv('ENV_FOR_DYNACONF')}")
     logger.info(
         "Predicting based on model"
-        + f"from: {settings['prediction_model_path']}"
+        + f" from: {settings['prediction_model_path']}"
         + f" on data: {settings['path']['data_path']}"
     )
     tb_logger = pl_loggers.TensorBoardLogger(save_dir=settings["path"]["logging_dir"])
@@ -56,7 +56,7 @@ def predict_fn():
 
     @task
     def run_predict(masked_data_module: MaskedDataModule) -> Dict:
-        """Run the prediction on the datamoduels
+        """Run the prediction on the datamodules
 
         Args:
             masked_data_module (MaskedDataModule): Datamodule containing the
@@ -92,7 +92,7 @@ def predict_fn():
         verb_mapping: Dict[str, str],
         predictions: Dict,
     ) -> None:
-        """Save the lookup table and the datafram with substituted sentences
+        """Save the lookup table and the dataframe with substituted sentences
             in the prediction path. We also save the dataframe where
             the entailment does not hold in the sampled dataset.
 

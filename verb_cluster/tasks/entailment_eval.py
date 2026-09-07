@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 
 def chunker(seq: pd.DataFrame, size: int) -> List:
-    """Chunks the datafram into size bits enabling batch prediction using batch predictor
+    """Chunks the dataframe into size bits enabling batch prediction using batch predictor
 
     Args:
         seq (pd.DataFrame): dataframe to chunk
@@ -31,14 +31,14 @@ def check_entailment(
     """Check entailment across the original sentence and substituted sentence
 
     Args:
-        df (pd.DataFrame): dataframe to utlize
+        df (pd.DataFrame): dataframe to utilize
         nli_model (str) : AllenNLP NLI model name
         batch_size (int): batch size for the batched prediction
         cuda_device (int): cuda device id used to run the model on cuda
 
     Returns:
         Dict[str, Any]: Returns data with rows where the original sentence
-         does not entail the substitute sentence. Along with the precentage
+         does not entail the substitute sentence. Along with the percentage
          of sentences that entails along with the average confidence score
     """
 
@@ -64,7 +64,7 @@ def check_entailment(
     for data in tqdm(
         chunker(df, batch_size),
         total=int(df.shape[0] / batch_size),
-        desc="Calculating entailement",
+        desc="Calculating entailment",
     ):
         all_probs = predictor.predict_batch_json(
             [
@@ -91,7 +91,7 @@ def check_entailment(
                 entailment_count += 1
     logger.success(
         f"Entailment percentage: {entailment_count/ len(df)},"
-        + f"Entailment confidence_score: {entailment_score/len(df)}"
+        + f" Entailment confidence_score: {entailment_score/len(df)}"
     )
     return {
         "missed_df_data": pd.DataFrame(missed_df_data),

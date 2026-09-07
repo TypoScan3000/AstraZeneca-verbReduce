@@ -4,11 +4,11 @@ from setuptools import find_packages, setup
 
 
 def read_requirements(filename: str):
-    # Install NLTK dependecies
+    # Install NLTK dependencies
     nltk.download("wordnet")
     nltk.download("stopwords")
 
-    # Install Spacy dependecies
+    # Install Spacy dependencies
     spacy.download("en_core_web_sm")
     with open(filename) as requirements_file:
         import re

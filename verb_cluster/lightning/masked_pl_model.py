@@ -12,7 +12,7 @@ from .models import MaskedModel
 
 
 class MaskedPlModel(pt.LightningModule):
-    """Masked Pytorch Ligthning Module
+    """Masked Pytorch Lightning Module
 
     Please refer to the following link:
     https://pytorch-lightning.readthedocs.io/en/stable/common/lightning_module.html
@@ -48,10 +48,10 @@ class MaskedPlModel(pt.LightningModule):
             learning_rate (float): Training learning rate
             adam_epsilon (float): Adam epsilon for Adam optimizer
             warmup_steps (int): Number of warm up steps
-            weight_decay (float): Weight decay regualarizer
+            weight_decay (float): Weight decay regularizer
             train_batch_size (int): Batch size for training
             eval_batch_size (int): Batch size for eval
-            test_df (pd.DataFrame): Testing datafram
+            test_df (pd.DataFrame): Testing dataframe
             test_count (int): Number of samples to test
             verb_frequency_threshold (int): Cutoff threshold of verbs less than
                 the value
